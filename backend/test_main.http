@@ -1,0 +1,102 @@
+@host = http://localhost:8000
+
+### Ethical Dilemma API Tests
+
+# @name Health Check
+GET {{host}}/health
+
+###
+
+# @name Get All Dilemmas
+GET {{host}}/dilemmas
+
+###
+
+# @name Get Dilemma homepage values
+GET {{host}}/dilemmas/homepage
+
+###
+
+# @name Get Dilemma by ID
+GET {{host}}/dilemmas/1
+
+###
+
+# @name Create Dilemma
+POST {{host}}/dilemmas
+Content-Type: application/json
+
+{
+  "dilemma_id": 1,
+  "title": "The Trolley Problem",
+  "briefDescription": "A classic ethical dilemma.",
+  "description": "A trolley is running out of control...",
+  "reflectiveQuestion1": "What would you do?",
+  "reflectiveQuestion2": "Is it moral?",
+  "reflectiveQuestion3": "What if it was a friend?",
+  "reflectiveQuestion4": "What if there were 10 people?",
+  "pastPostItNotes": [],
+  "conclusions": [
+    {
+      "title": "Pull the lever",
+      "count": 0
+    },
+    {
+      "title": "Do nothing",
+      "count": 0
+    }
+  ],
+  "otherPerspective": {
+    "title": "Utilitarianism",
+    "perspective": "Maximize happiness",
+    "dilemma": "Kill one to save five",
+    "choices": [
+      {
+        "text": "Yes",
+        "counterpoint": "But you killed someone"
+      }
+    ]
+  },
+  "choices": [
+    {
+      "text": "Pull lever",
+      "counterpoint": "You are now responsible",
+      "consequence": {
+        "title": "One person dies",
+        "description": "You saved five people",
+        "choices": []
+      }
+    }
+  ]
+}
+
+###
+
+# @name Increment Conclusion Count
+PATCH {{host}}/dilemmas/2/increment/conclusions/The%20Truth%20Delivered%20Late
+   
+
+###
+
+# @name Add Post-It Note
+PATCH {{host}}/dilemmas/1/post-it-notes/Why/Because/Yellow/John/2026-03-13
+
+###
+
+# @name Increment Utilitarian Count
+PATCH {{host}}/dilemmas/1/increment/framework/utilitarianism
+
+###
+
+# @name Increment Deontological Count
+PATCH {{host}}/dilemmas/1/increment/framework/Deontology
+
+###
+
+# @name Increment Virtue Count
+PATCH {{host}}/dilemmas/1/increment/framework/virtue
+
+###
+
+# @name Delete All Post-It Notes By Dilemma ID
+DELETE {{host}}/dilemmas/2/post-it-notes
